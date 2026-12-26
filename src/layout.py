@@ -7,7 +7,7 @@ base=json.load(open('layout.json')) if os.path.exists('layout.json') else {}
 cur={'ins_fields':base.get('ins_fields','wave pw uni det a d s r cut env cd res vib vol rev echo wid pan fm drv gl'.split()),'hit_fields':base.get('hit_fields','f0 f1 fd td tone noise nd hp vol rev dk dr'.split()),'cols':base.get('cols','I B E D L V R O'.split()),'ins':base.get('ins',list(ns['INS'])),'dr':base.get('dr',list(ns['DR']))}
 for i in range(W):
     os.makedirs('L%d'%i,exist_ok=True)
-    for f in 'tiny.cpp synth_d.inc font.bin sh.bin build.sh link.ld cm cm.par score.py score.txt imports.bin flags.txt'.split(): shutil.copy(f,'L%d/'%i)
+    for f in 'tiny.c synth_d.inc font.bin sh.bin build.sh link.ld cm cm.par score.py score.txt imports.bin flags.txt'.split(): shutil.copy(f,'L%d/'%i)
 off=None
 def ev(i,L):
     d='L%d'%i; json.dump(L,open(d+'/layout.json','w'))

@@ -37,9 +37,9 @@ float ell(vec3 p,vec3 r){float k=length(p/r);return k*(k-1.)/length(p/(r*r));}
 float sm(float a,float b,float k){float h=max(k-abs(a-b),0.)/k;return min(a,b)-h*h*k*.25;}
 float bx(vec3 p,vec3 b,float r){p=abs(p)-b;return length(max(p,0.))+min(max(p.x,max(p.y,p.z)),0.)-r;}
 
-/* ---- the pelican, the bicycle, and nothing else that matters ----
- materials: 1 feather 2 bill 3 pouch 4 eye 5 leg 6 paint 7 chrome 8 rubber 9 leather 10 dark feather 11 scarf 12 shades 13 lamp 14 skin */
-vec2 bird(vec3 p){
+/* ---- the sloth, the bicycle, and nothing else that matters ----
+ materials: 1 fur 2 nose 3 smile 4 eye 5 claw 6 paint 7 chrome 8 rubber 9 leather 10 mask 11 scarf 12 shades 13 lamp 14 face */
+vec2 sloth(vec3 p){
   vec3 q=vec3(p.xy,abs(p.z));
   bool rt=p.z>0.;
   /* wheels (one evaluated, mirrored in x) */
@@ -80,88 +80,65 @@ vec2 bird(vec3 p){
   d=u2(d,vec2(f,9.));
   d=u2(d,vec2(con(p,vec3(1.08,2.34,0),vec3(1.24,2.34,0),.06,.11),13.));
 
-  /* legs */
+  /* lanky legs, furred, with three curved claws on the pedals */
   vec3 kn=(rt?U[12]:U[13]).xyz;
-  d=u2(d,vec2(min(con(q,kn,pd,.055,.04),ell(q-pd-vec3(.13,-.03,0.),vec3(.23,.035,.05+.09*clamp((p.x-pd.x)*3.,0.,1.)))),5.));
-  /* body */
-  vec3 e=p-vec3(-.42,3.24,0);
-  e.xy=vec2(e.x*.9+e.y*.435,e.y*.9-e.x*.435);
-  float b=ell(e,vec3(.98,.6,.55));
-  b=sm(b,con(q,vec3(-.42,2.95,.27),kn,.26,.075),.2);
+  d=u2(d,vec2(con(q,kn,pd,.09,.06),1.));
+  vec3 ft=pd+vec3(.08,-.01,0.);
+  d=u2(d,vec2(ell(q-ft,vec3(.14,.05,.08)),1.));
+  d=u2(d,vec2(min(min(cap(q,ft+vec3(.05,.01,.05),ft+vec3(.26,-.1,.09),.022),cap(q,ft+vec3(.06,0.,0.),ft+vec3(.32,-.12,.01),.022)),cap(q,ft+vec3(.05,.01,-.045),ft+vec3(.26,-.1,-.07),.022)),5.));
+  /* hunched shaggy torso: round shoulders, high back, short neck */
+  vec3 e=p-vec3(-.38,3.22,0);
+  e.xy=rot(.58)*e.xy;
+  float b=ell(e,vec3(.88,.66,.58));
+  b=sm(b,ell(p-vec3(-.7,3.62,0),vec3(.56,.48,.46)),.24);
+  b=sm(b,ell(p-vec3(-1.02,3.18,0),vec3(.4,.36,.38)),.18);
+  b=sm(b,con(q,vec3(-.36,2.95,.28),kn,.28,.095),.18);
   float hb=HB;
-  vec3 h=vec3(.62+hb*.5,4.9+hb*.3,0);
-  b=sm(b,con(p,vec3(.15,3.5,0),vec3(.62,3.85,0),.4,.24),.3);
-  b=sm(b,con(p,vec3(.62,3.85,0),vec3(.42+hb*.2,4.4,0),.23,.165),.15);
-  b=sm(b,con(p,vec3(.42+hb*.2,4.4,0),h,.165,.16),.12);
-  b=sm(b,ell(p-h-vec3(.1,.02,0),vec3(.29,.215,.205)),.12);
-  b=sm(b,con(p,h+vec3(-.12,.08,0),h+vec3(-.45,.12+.03*sin(T*9.),0),.06,.008),.1);
-  b=sm(b,con(p,h+vec3(-.13,0.,0),h+vec3(-.43,-.03+.03*sin(T*9.+1.),0),.06,.008),.1);
-  /* tail */
-  b=sm(b,ell(p-vec3(-1.42,2.86,0),vec3(.42,.07,.27)),.2);
+  vec3 h=vec3(.4+hb*.36,4.46+hb*.2,0);
+  b=sm(b,con(p,vec3(.02,3.68,0),h,.3,.28),.18);
+  b=sm(b,ell(p-h,vec3(.55,.53,.51)),.12);
+  b=sm(b,ell(q-h-vec3(-.18,.08,.4),vec3(.16,.22,.1)),.08);
   float bm=1.;
-  /* wings: arms on the bars, or spread */
-  float ar=1.-smoothstep(0.,.35,WS);
-  if(ar>0.){
-    float g=con(q,vec3(-.05,3.58,.4),vec3(.12,3.02,.74),.2*ar,.12*ar);
-    g=min(g,con(q,vec3(.12,3.02,.74),vec3(.74,2.76,.53),.13*ar,.06*ar));
-    vec3 z=q-vec3(-.55,3.18,.5);z.xy=vec2(z.x*.9+z.y*.42,z.y*.9-z.x*.42);
-    g=sm(g,ell(z,vec3(.8,.36,.13)*ar),.12);
-    if(g<b)bm=(p.x<-.75-.12*sin(p.y*30.))?10.:1.;
-    b=sm(b,g,.05);
-  }
-  if(WS>.02){
-    float z=(q.z-.25)/(3.2*WS),s=clamp(z,0.,1.);
-    float y=3.62+FL*(s*s*1.5-.12)+.3*sin(s*PI)*(.6+.4*WS);
-    float fx=.38+.42*sin(s*2.5)-1.*s*s;
-    float fr=abs(fract(q.z*3.1)-.5);
-    float ch=mix(1.15,.34,s*s*s)-.13*fr*(1.+s);
-    vec2 v=vec2(p.x-fx+ch*.5,p.y-y+.12*(p.x-fx)*(p.x-fx));
-    float th=.012+.055*(1.-s)*smoothstep(-.6,.5,v.x/ch)+.012*fr;
-    float g=(length(max(vec3(abs(v.x)-ch*.5,abs(v.y)-th,abs(q.z-.25-1.6*WS)-1.6*WS),0.))-.015)*.62;
-    if(g<b)bm=(s>.62||v.x<-ch*.12)?10.:1.;
-    b=min(b,g);
-  }
+  /* very long arms reaching the bars */
+  vec3 sho=vec3(-.04,3.72,.28),elb=vec3(.4,3.18,.62),hdn=vec3(.88,2.74,.46);
+  float g=con(q,sho,elb,.145,.105);
+  g=min(g,con(q,elb,hdn,.11,.08));
+  g=sm(g,ell(q-hdn,vec3(.1,.065,.075)),.04);
+  b=sm(b,g,.08);
   d=u2(d,vec2(b,bm));
-  /* bill */
-  vec3 k=p-h-vec3(.3,0.,0);
-  float ba=-.27+hb*.25;k.xy=rot(ba)*k.xy;
-  float x=clamp(k.x/1.72,0.,1.);
-  f=bx(k-vec3(.86,0.,0),vec3(.86,.035-.018*x+.03*(1.-x)*(1.-x),mix(.115,.06,x)),.02);
-  f=min(f,cap(k,vec3(1.7,0.,0),vec3(1.77,-.09,0),.035));
-  d=u2(d,vec2(f*.95,2.));
-  float sg=PO*(1.+.12*sin(T*8.+k.x*3.));
-  f=max(ell(k-vec3(.66,-.05,0),vec3(.8,.1+sg,.12+.05*PO)),k.y+.045);
-  f=sm(f,cap(k,vec3(0.,-.07,0),vec3(1.64,-.07,0),.03),.05);
-  d=u2(d,vec2(f*.9,3.));
-  /* eye, skin, shades, scarf */
-  vec3 ey=vec3(p.xy,q.z)-h-vec3(.2,.07,.165);
-  d=u2(d,vec2(ell(ey,vec3(.1,.085,.04)),14.));
-  d=u2(d,vec2(length(ey-vec3(.01,.0,.012))-.05,4.));
+  /* three long curved claws wrapping the grip */
+  d=u2(d,vec2(min(min(cap(q,hdn+vec3(.02,-.01,.055),hdn+vec3(.26,-.22,.12),.028),cap(q,hdn+vec3(.03,-.02,0.),hdn+vec3(.32,-.26,.015),.028)),cap(q,hdn+vec3(.02,-.01,-.05),hdn+vec3(.26,-.22,-.1),.028)),5.));
+  /* cream face disc; mask, smile painted flush in shading */
+  vec3 fa=p-h;
+  d=u2(d,vec2(ell(fa-vec3(.36,-.02,0),vec3(.24,.3,.34)),14.));
+  d=u2(d,vec2(ell(fa-vec3(.54,-.03,0),vec3(.07,.06,.075)),2.));
+  vec3 ey=vec3(p.xy,abs(p.z))-h-vec3(.48,.1,.2);
+  d=u2(d,vec2(length(ey)-.038,4.));
   if(GLS>.0){
-    vec3 g=vec3(p.xy,q.z)-h-vec3(.06,.075+(1.-GLS)*2.2,0.);
-    float v=ell(g,vec3(.37,.3,.262)),l=mix(.03,-.19,smoothstep(.08,.2,q.z))+.25*max(-g.x,0.),k=-g.x-.03;
-    d=u2(d,vec2(max(abs(v)-.006,max(max(g.y-.15,l-g.y),k))*.8,12.));
-    d=u2(d,vec2(min(max(abs(v)-.02,max(abs(g.y-.16)-.02,k))*.8,cap(g,vec3(0.,.13,.26),vec3(-.36,.08,.2),.022)),6.));
+    vec3 gg=vec3(p.xy,abs(p.z))-h-vec3(.14,.08+(1.-GLS)*2.2,0.);
+    float v=ell(gg,vec3(.56,.36,.38)),l=mix(.06,-.22,smoothstep(.08,.26,q.z))+.26*max(-gg.x,0.),kk=-gg.x-.01;
+    d=u2(d,vec2(max(abs(v)-.008,max(max(gg.y-.18,l-gg.y),kk))*.8,12.));
+    d=u2(d,vec2(min(max(abs(v)-.024,max(abs(gg.y-.19)-.024,kk))*.8,cap(gg,vec3(0.,.16,.36),vec3(-.46,.1,.26),.026)),6.));
   }
   if(SCF>0.){
-    vec3 s=p-vec3(.5,4.12,0);s.xy=rot(-.25)*s.xy;
-    f=length(vec2(length(s.xz)-.2,s.y*.75))-.075;
+    vec3 s=p-h+vec3(.06,.38,0);s.xy=rot(-.2)*s.xy;
+    f=length(vec2(length(s.xz)-.24,s.y*.75))-.07;
     float l=clamp((.42-p.x)/1.9,0.,1.);
-    vec3 v=p-vec3(0.,4.1+.18*sin(p.x*3.4+T*11.)*l+.1*l,.12+.22*sin(p.x*2.3+T*8.)*l);
+    vec3 v=p-vec3(0.,h.y-.38+.18*sin(p.x*3.4+T*11.)*l+.1*l,.12+.22*sin(p.x*2.3+T*8.)*l);
     v.y+=v.z*.3;
-    float g=length(max(vec3(abs(p.x+.53)-.95,abs(v.y)-.11-.05*l,abs(v.z)-.012),0.))-.012;
-    d=u2(d,vec2(min(f,g*.6),11.));
+    float gg=length(max(vec3(abs(p.x+.53)-.95,abs(v.y)-.11-.05*l,abs(v.z)-.012),0.))-.012;
+    d=u2(d,vec2(min(f,gg*.6),11.));
   }
   return d;
 }
 vec3 bn(vec3 p,float e){
   vec3 n=vec3(0.);
-  for(int i=0;i<4;i++){vec3 k=.5773*(2.*vec3(((i+3)>>1)&1,(i>>1)&1,i&1)-1.);n+=k*bird(p+k*e).x;}
+  for(int i=0;i<4;i++){vec3 k=.5773*(2.*vec3(((i+3)>>1)&1,(i>>1)&1,i&1)-1.);n+=k*sloth(p+k*e).x;}
   return normalize(n);
 }
 vec2 bbox(vec3 ro,vec3 rd){
-  float z=mix(.95,3.6,step(.02,WS));
-  vec3 c=vec3(.05,2.6+(z>1.?.4:0.),0),b=vec3(2.65,2.72+(z>1.?.5:0.),z);
+  float z=.95;
+  vec3 c=vec3(.05,2.7,0),b=vec3(2.7,2.85,z);
   vec3 m=1./rd,n=m*(ro-c),k=abs(m)*b,a=-n-k,e=-n+k;
   return vec2(max(max(a.x,a.y),a.z),min(min(e.x,e.y),e.z));
 }
@@ -170,7 +147,7 @@ vec3 march(vec3 ro,vec3 rd,float mx,int st){
   vec2 b=bbox(ro,rd);
   float t=max(b.x,0.),e=min(b.y,mx),m=0.,nr=9.;
   if(t<e)for(int i=0;i<st;i++){
-    vec2 d=bird(ro+rd*t);
+    vec2 d=sloth(ro+rd*t);
     nr=min(nr,d.x);
     if(d.x<.0009*t){m=d.y;break;}
     t+=d.x;
@@ -182,7 +159,7 @@ float shad(vec3 ro,vec3 rd,float k,int st){
   vec2 b=bbox(ro,rd);
   float t=max(b.x,.03),s=1.;
   if(t<b.y)for(int i=0;i<st;i++){
-    float d=bird(ro+rd*t).x;
+    float d=sloth(ro+rd*t).x;
     s=min(s,k*d/t);
     t+=clamp(d,.03,.5);
     if(s<.02||t>b.y)break;
@@ -190,33 +167,26 @@ float shad(vec3 ro,vec3 rd,float k,int st){
   s=clamp(s,0.,1.);return s*s*(3.-2.*s);
 }
 float occ(vec3 p,vec3 n){
-  float o=0.;for(int i=1;i<4;i++){float h=.09*float(i*i);o+=max(h-bird(p+n*h).x,0.)/h*.33;}
+  float o=0.;for(int i=1;i<4;i++){float h=.09*float(i*i);o+=max(h-sloth(p+n*h).x,0.)/h*.33;}
   return clamp(1.-o,0.,1.);
 }
 /* world <-> bike */
 vec3 toB(vec3 v){return vec3(dot(v,U[7].xyz),dot(v,U[8].xyz),dot(v,U[9].xyz));}
 vec3 toW(vec3 v){return U[7].xyz*v.x+U[8].xyz*v.y+U[9].xyz*v.z;}
-/* albedo + feather bump. g = gloss, rf = mirror */
+/* albedo + shaggy fur. g = gloss, rf = mirror */
 vec3 mat(float m,vec3 p,inout vec3 n,out float g,out float rf){
   g=.15;rf=0.;
   vec3 c=vec3(1.);
   if(m<1.5||(m>9.5&&m<10.5)){
-    vec2 u=vec2(p.x*.9+p.y*.435,p.y*.9-p.x*.435)*vec2(7.,9.);
-    if(WS>.02&&abs(p.z)>.6)u=vec2(p.z*3.1+.5,p.x*3.);
-    float ro=floor(u.x);u.y+=mod(ro,2.)*.5;
-    vec2 f=fract(u)-.5;
-    float e=smoothstep(.1,.5,length(f*vec2(.8,1.)+vec2(.22,0.)));
-    float hd=smoothstep(4.05,4.5,p.y);
-    e*=1.-hd;
-    n=normalize(n+vec3(-f.x*.3,f.y*.25,f.y*.12)*(1.-hd)+(n3(p*vec3(40.,60.,40.))-.5)*.25);
-    c=m<5.?mix(vec3(.93,.92,.89),vec3(.66,.65,.67),e*.7):mix(vec3(.05,.05,.06),vec3(.015),e);
-    c=mix(c,vec3(.98,.86,.55),hd*.55*step(m,5.));
-    if(m<5.)c*=mix(vec3(1.),vec3(1.,.93,.86),smoothstep(3.3,2.6,p.y));
-    g=.1;
-  }else if(m<2.5){c=mix(vec3(1.,.55,.1),vec3(.95,.7,.42),smoothstep(.02,.0,abs(p.z)-.03));g=.7;}
-  else if(m<3.5){vec2 fo=rot(HB*.25)*(p.xy-vec2(.92,4.9)-HB*vec2(.5,.3));c=vec3(1.,.42,.1)*(.8+.2*sin(fo.x*9.+fo.y*46.+1.2));g=.6;} /* folds ride along with the bill */
+    float shg=n3(p*vec3(18.,42.,18.)),stk=n3(p*vec3(8.,55.,8.)+2.);
+    n=normalize(n+(n3(p*vec3(22.,60.,22.))-.5)*.55+vec3(.04,.18,.02)*(stk-.5));
+    c=mix(vec3(.4,.32,.26),vec3(.26,.2,.16),shg*.65+stk*.35);
+    c=mix(c,vec3(.5,.4,.32),smoothstep(3.5,4.5,p.y)*.25);
+    g=.07;
+  }else if(m<2.5){c=vec3(.06,.04,.03);g=.5;}
+  else if(m<3.5){c=vec3(.12,.07,.05);g=.2;}
   else if(m<4.5){c=vec3(.012);g=3.;rf=.12;}
-  else if(m<5.5){c=vec3(1.,.4,.06);g=.4;}
+  else if(m<5.5){c=vec3(.2,.15,.1);g=.45;}
   else if(m<6.5){c=U[19].xyz;g=2.;rf=.12;}
   else if(m<7.5){c=vec3(.7,.72,.75);g=2.;rf=.6;}
   else if(m<8.5){c=vec3(.025);n=normalize(n+vec3(0.,0.,.4*sin(atan(p.y-1.,p.x+(p.x<0.?1.5:-1.5))*90.+WH*90.)));g=.15;}
@@ -224,33 +194,37 @@ vec3 mat(float m,vec3 p,inout vec3 n,out float g,out float rf){
   else if(m<11.5){c=vec3(.85,.03,.05);g=.1;}
   else if(m<12.5){c=.5+.5*cos(6.2831*(p.y*1.8+n.y*.3-n.x*.3+vec3(.85,.33,.62)));g=4.;rf=.3;}
   else if(m<13.5){c=vec3(1.,.95,.75);g=1.;}
-  else {c=vec3(1.,.72,.3);g=.4;}
+  else {
+    vec3 fa=p-vec3(.4+HB*.36,4.46+HB*.2,0);
+    float tear=min(length((fa-vec3(.47,.1,.19))*vec3(1.,1.25,1.)),length((fa-vec3(.47,.1,-.19))*vec3(1.,1.25,1.)));
+    float smile=abs(length(vec2(fa.x-.44,fa.y+.2))-.12);
+    c=vec3(.84,.72,.54);
+    if(tear<.22)c=vec3(.07,.045,.03);
+    if(smile<.018&&fa.y<-.14&&abs(fa.z)<.12)c=vec3(.1,.06,.04);
+    g=.22;
+  }
   return c;
 }
 vec4 render(vec2 fc);
 vec3 ray(vec2 fc){vec2 u=(2.*fc-R)/R.y;return normalize(U[3].xyz*u.x+U[4].xyz*u.y+U[5].xyz*FOV);}
-/* overlapping plumage: rows of rounded feathers pointing at the tail, small and downy up the neck. returns shade, bends the normal */
+/* shaggy fur: cheap overlapping tufts. returns shade, bends the normal */
 float plume(vec3 p,inout vec3 n){
-  float k=smoothstep(3.5,4.5,p.y),b=0.;
-  vec2 u=vec2(mix(p.x*.9+p.y*.435,p.y,k),p.y*.9-p.x*.435+abs(p.z)*.8);
-  if(WS>.02&&abs(p.z)>.6)u=vec2(p.x*.8,p.z*1.7);
-  u=mix(vec2(6.,7.5),vec2(17.,15.),k)*(u+.05*vec2(n2(p.xy*3.),n2(p.yz*3.+9.)));
-  float sh=1.,o=1.;
-  for(int i=2;i>=0;i--){
-    float r=floor(u.x)+float(i),s=(r-u.x)/2.,y=u.y+.5*mod(r,2.)+.3*h1(r),id=floor(y);y=fract(y)-.5;
-    float e=.62*sqrt(max(1.-s*s*1.02,0.))-abs(y);
-    if(s>-.01&&(e>0.||i==0)){
-      float q=n2(vec2(s*5.+id*7.,(y+sign(y)*s*.35)*34.));
-      o=sh*(.8+.13*h2(vec2(r,id))+.3*q-.14*s*s)*mix(.86,1.,smoothstep(0.,.12,e+.12*q));
-      b=y;n=normalize(n+(1.-k*.7)*vec3(-.16*s,.34*y+.3*(q-.5),.2*y*sign(p.z)));break;}
-    sh=min(sh,.72+.28*smoothstep(0.,-.35,e));
-  }
-  return o;
+  float q=n3(p*vec3(14.,36.,14.)),r=n3(p*vec3(7.,58.,7.)+3.);
+  n=normalize(n+vec3(q-.5,(r-.5)*1.4,n3(p.yzx*22.)-.5)*.42);
+  return .7+.22*q+.16*r;
 }
 void skin(float m,vec3 p,inout vec3 n,inout vec3 a,inout float g){
-    if(m<1.5||m>9.5&&m<10.5){float f=plume(p,n);a=m<2.?mix(vec3(1.,.97,.92),vec3(1.,.86,.62),smoothstep(4.3,4.8,p.y)*.35)*f:vec3(.035,.032,.035)*(f+.4);}
-    if(m==2.||m==3.){float k=fb2(vec2(p.x*2.+p.y*.6,p.y*22.+p.x*5.)),x=smoothstep(2.9,.9,p.x);
-      a=m==2.?mix(vec3(1.,.72,.2),vec3(1.,.45,.12),x*.6)*(.75+.6*k):mix(vec3(.95,.5,.13),vec3(.9,.3,.09),x)*(.6+.7*k)*mix(1.,.9,smoothstep(.5,.7,n2(p.xy*vec2(5.,9.)+k*3.)));g=.35;}
+    if(m<1.5||m>9.5&&m<10.5){float f=plume(p,n);a=mix(vec3(.4,.32,.26),vec3(.24,.19,.15),n3(p*vec3(10.,28.,10.)))*f;}
+    if(m==2.){a=vec3(.055,.035,.025);g=.35;}
+    if(m==14.){
+      vec3 fa=p-vec3(.4+HB*.36,4.46+HB*.2,0);
+      float tear=min(length((fa-vec3(.47,.1,.19))*vec3(1.,1.25,1.)),length((fa-vec3(.47,.1,-.19))*vec3(1.,1.25,1.)));
+      float smile=abs(length(vec2(fa.x-.44,fa.y+.2))-.12);
+      a=vec3(.86,.74,.56)*(.92+.08*n2(p.xy*8.));
+      if(tear<.22)a=vec3(.065,.04,.028);
+      if(smile<.018&&fa.y<-.14&&abs(fa.z)<.12)a=vec3(.1,.06,.04);
+      g=.22;
+    }
 }
 /* sunlight leaking through thin parts, 0 to 1 */
-float leak(vec3 p,vec3 l,vec3 n){return smoothstep(-.09,.12,bird(p+l*.2).x)*smoothstep(.5,-.3,dot(n,l));}
+float leak(vec3 p,vec3 l,vec3 n){return smoothstep(-.09,.12,sloth(p+l*.2).x)*smoothstep(.5,-.3,dot(n,l));}

@@ -47,8 +47,8 @@ def trunc(x):   # keep 7 mantissa bits, so every constant ends in two zero bytes
 f0=lambda x:('%g'%x)+('f' if '.' in '%g'%x or 'e' in '%g'%x else '')
 f=lambda x:f0(x) if type(x) is int and abs(x)<256 else repr(trunc(x))+'f'
 out+='struct Ins { '+' '.join('%s %s;'%(IT.get(k,'float'),k) for k in io)+' };\nstruct Hit { '+' '.join('float %s;'%k for k in ho)+' };\n'
-out+='static const Ins IN[] = {\n'+''.join('  {%s}, // %s\n'%(','.join(f(dict(zip(IF,INS[n]))[k]) for k in io),n) for n in N)+'};\n'
-out+='static const Hit DR[] = {\n'+''.join('  {%s}, // %s\n'%(','.join(f(dict(zip(HF,DR[n]))[k]) for k in ho),n) for n in D)+'};\nstatic const char SCORE[] =\n'
+out+='static const struct Ins IN[] = {\n'+''.join('  {%s}, /* %s */\n'%(','.join(f(dict(zip(IF,INS[n]))[k]) for k in io),n) for n in N)+'};\n'
+out+='static const struct Hit DR[] = {\n'+''.join('  {%s}, /* %s */\n'%(','.join(f(dict(zip(HF,DR[n]))[k]) for k in ho),n) for n in D)+'};\nstatic const char SCORE[] =\n'
 for i,b,e,d,l,v,w,o,p in S:
     k=N.index(i) if i in N else len(N)+D.index(i)
     h=dict(zip(CF,(chr(48+int(x)) for x in(k,b,e,d,l,v,w,o)))); h=''.join(h[c] for c in co); assert all(32<ord(c)<127 for c in h),(i,h)

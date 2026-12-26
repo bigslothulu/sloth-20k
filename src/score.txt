@@ -92,7 +92,7 @@ r('SUB',30,32,16,4,17,0,0,'E---------------|@-------F-------')
 r('GROW',31,32,16,2,12,8,2,'....E.EE....F.KK')
 r('PAD',30,33,1,4,14,0,4,'EFE');r('PAD',30,33,1,4,14,0,3,'LMK')
 r('BELL',30,34,16,4,14,0,5,'....E.....@.....|..F.......K.....')
-# event horizon II: one pelican crosses it, so it gets the brass
+# event horizon II: one sloth crosses it, so it gets the brass
 r('HORN',32,35,4,4,32,0,2,'L---H-E-|M---L-K-|L-H-G-E-')
 r('STR',32,35,4,4,32,0,3,'L---H-E-|M---L-K-|L-H-G-E-')
 r('STR',32,35,1,4,24,0,3,'EAE');r('STR',32,35,1,4,24,0,2,'EAE')

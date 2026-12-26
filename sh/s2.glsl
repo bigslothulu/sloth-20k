@@ -1,4 +1,4 @@
-/* act III: 1984, but with more pelicans */
+/* act III: 1984, but with more sloths */
 float ridge(float x,float o){return .1+.9*pow(n2(vec2(x*.8+o,o)),1.5)+.25*n2(vec2(x*3.+o,o+4.));}
 vec3 sky(vec3 d){
   vec3 c=mix(vec3(.5,.03,.32),vec3(.015,.005,.07),pow(clamp(d.y*1.7,0.,1.),.45));
@@ -26,7 +26,7 @@ vec3 sky(vec3 d){
 vec3 neon(vec3 p,vec3 rd,float m){
   vec3 n=bn(p,.003);
   float f=pow(max(1.-abs(dot(n,rd)),0.),2.2);
-  vec3 k=m<1.5?vec3(.15,.85,1.):m<3.5||m==14.?vec3(1.,.45,.05):m<4.5?vec3(1.):m<5.5?vec3(1.,.35,.05):m<6.5?vec3(1.,.05,.6):m<7.5?vec3(.5,.6,1.):m<8.5?vec3(.7,.1,1.):m<10.5?vec3(.3,.3,1.):m<11.5?vec3(1.,.1,.3):vec3(1.,.95,.6);
+  vec3 k=m<1.5?vec3(.15,.85,1.):m<3.5||m==14.?vec3(1.,.55,.25):m<4.5?vec3(1.):m<5.5?vec3(.85,.7,.4):m<6.5?vec3(1.,.05,.6):m<7.5?vec3(.5,.6,1.):m<8.5?vec3(.7,.1,1.):m<10.5?vec3(.35,.2,.55):m<11.5?vec3(1.,.1,.3):vec3(1.,.95,.6);
   /* scanning wireframe */
   vec3 w=abs(fract(p*vec3(5.,5.,5.)+vec3(0.,-T*.0,0.))-.5);
   vec3 an=abs(n);

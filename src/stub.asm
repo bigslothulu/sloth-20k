@@ -1,4 +1,4 @@
-; PELICAN unpacker: ELF64 header, context-mixing decoder and memfd launcher. Needs only the kernel.
+; SLOTH unpacker: ELF64 header, context-mixing decoder and memfd launcher. Needs only the kernel.
 ;
 ; For every bit, 16 hashed byte-contexts look up a pair of counts (n0,n1). Each votes ln((n1+d)/(n0+d)),
 ; an online-trained mixer weighs the votes, and an arithmetic decoder turns the odds into the bit.

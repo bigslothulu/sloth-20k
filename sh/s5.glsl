@@ -46,7 +46,7 @@ vec4 render(vec2 fc){
     vec3 fg=id<1.?vec3(1.,.85,.1):id<2.?vec3(1.,.35,.55):id<3.?vec3(.1,.35,.85):vec3(.35,.9,.55);
     vec2 h=rot(.5)*fc/S/11.;float dt=length(fract(h)-.5);
     c=bg*mix(1.,.8,step(dt,.25));
-    if(gm>0.){float l=gl*(gm<1.5?1.2:.75);c=l>.62?vec3(1.,.97,.9):mix(fg,fg*.25,step(dt,.68-l));if(gm==10.||gm==8.||gm==4.)c=vec3(.03);if(gm==2.||gm==3.)c=bg.x>.9&&bg.y>.5?vec3(.95,.15,.2):vec3(1.,.75,.1);}
+    if(gm>0.){float l=gl*(gm<1.5?1.2:.75);c=l>.62?vec3(1.,.97,.9):mix(fg,fg*.25,step(dt,.68-l));if(gm==10.||gm==8.||gm==4.||gm==2.||gm==3.)c=vec3(.03);if(gm==14.)c=bg.x>.9&&bg.y>.5?vec3(.95,.75,.55):vec3(1.,.85,.6);}
     c=mix(c,vec3(.02),edge(.03));
   }else if(s==3){ /* thermal */
     float v=gm>0.?.35+.6*pow(max(dot(gn,-toB(ray(fc))),0.),.8)*(gm<1.5?1.:gm<5.5?.9:gm<9.?.35:.6):.06+.12*n2(u*3.+T);

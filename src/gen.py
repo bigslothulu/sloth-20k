@@ -55,7 +55,7 @@ parts=[sub(p) for p in parts]
 parts[0]='#version 430\n'+parts[0]
 blob=b'\0'.join(p.rstrip('\n').encode()+(b'\n' if i in(0,) or 1 else b'') for i,p in enumerate(parts))+b'\0'
 
-# --- scoped renaming: every local variable of every function is its own symbol; names.json holds the names found by ren.cpp
+# --- scoped renaming: every local variable of every function is its own symbol; names.json holds the names found by ren.c
 import json
 KW=kw|{'elif','endif','ifndef'}
 gl0=set(re.findall(r'#define (\w+)',parts[0]))|set('UNAFMO')

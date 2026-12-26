@@ -40,7 +40,7 @@ vec4 render(vec2 fc){
     for(int i=0;i<34;i++){float d=fra(q+rr*s);if(d<.006*s)break;s+=d*1.1;if(s>40.)break;}
     e=mix(fg,shadeF(q+rr*s,rr,s),exp(-s*s*.0015));
     float fr=pow(clamp(1.-dot(-ld,n),0.,1.),3.);
-    vec3 F=h.y<1.5?vec3(.9,.92,1.):h.y<3.5||h.y==5.?vec3(1.,.62,.22):h.y<6.5?vec3(1.,.35,.5):h.y==11.?vec3(1.,.15,.2):vec3(.8,.85,.95);
+    vec3 F=h.y<1.5?vec3(.72,.55,.38):h.y<3.5||h.y==5.||h.y==14.?vec3(.85,.62,.4):h.y<6.5?vec3(1.,.35,.5):h.y==11.?vec3(1.,.15,.2):vec3(.8,.85,.95);
     if(h.y!=4.&&h.y!=9.&&h.y<12.){c=e*F*1.35*mix(.75,1.4,fr)*(.35+.65*o)+F*(.1+.2*max(W.y,0.)+.55*fr*(.5+KK))*o+F*2.2*pow(max(dot(rr,normalize(vec3(.6,.6,.5))),0.),30.);}
     else c=a*(.6+.6*W.y)*o+e*rf;
     if(h.y==13.)c=vec3(4.);
