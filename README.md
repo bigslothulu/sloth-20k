@@ -1,5 +1,7 @@
 # a sloth on a bicycle: an 82-second demoscene demo in 20kb
 
+[![twelve moments from the demo, from a crude doodle to a black hole](docs/preview.jpg)](docs/preview.jpg)
+
 **a sloth on a bicycle**, rewritten in pure c99 from the upstream demo [goodside/pelican-20k](https://github.com/goodside/pelican-20k). it starts as a crude doodle and ends in a black hole 82.5 seconds later, then loops. the whole demo, music included, is one linux executable of at most 20,480 bytes, written in c99 and glsl with a small assembly unpacker.
 
 there are no images, 3d models, or audio files inside. the sloth, the scenery, and the soundtrack are all computed as it runs.
