@@ -1,10 +1,10 @@
 #!/bin/bash
 # build.sh OUT [extra flags]
 O=$1; shift
-F="-Oz -ffast-math -fno-math-errno -fno-exceptions -fno-rtti -fno-asynchronous-unwind-tables -fno-unwind-tables -std=c++17 -fno-stack-protector -fcf-protection=none -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=0 -fno-pie -fno-plt -fwhole-program -fno-ident -fno-threadsafe-statics -fmerge-all-constants -fno-align-functions -fno-trapping-math $*"
-link() { g++ t.o -o t.elf -no-pie -nostartfiles -nodefaultlibs -Wl,-T,link.ld -Wl,--as-needed -Wl,-z,norelro,--hash-style=sysv,--build-id=none,--no-eh-frame-hdr,-O1,--sort-common -lGL -lX11 -lm -lc 2> >(grep -v RWX >&2); }
+F="-Oz -ffast-math -fno-math-errno -fno-asynchronous-unwind-tables -fno-unwind-tables -std=c99 -fno-stack-protector -fcf-protection=none -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=0 -fno-pie -fno-plt -fwhole-program -fno-ident -fmerge-all-constants -fno-align-functions -fno-trapping-math $*"
+link() { gcc t.o -o t.elf -no-pie -nostartfiles -nodefaultlibs -Wl,-T,link.ld -Wl,--as-needed -Wl,-z,norelro,--hash-style=sysv,--build-id=none,--no-eh-frame-hdr,-O1,--sort-common -lGL -lX11 -lm -lc 2> >(grep -v RWX >&2); }
 [ -n "$PASSES" ] || head -c 300 /dev/zero > imports.bin
-g++ $F -c tiny.cpp -o t.o -w || exit 1
+gcc $F -c tiny.c -o t.o -w || exit 1
 for pass in ${PASSES:-1 2 3}; do
   link || exit 1
   [ -n "$PASSES" ] && break
@@ -22,7 +22,7 @@ for _,n in S:
 assert len({o[i:i+3] for i in range(0,len(o),3)})==len(S)
 open('imports.bin','wb').write(o); open('imports.txt','w').write('\n'.join(n for _,n in S))
 P
-  g++ $F -c tiny.cpp -o t.o -w || exit 1
+  gcc $F -c tiny.c -o t.o -w || exit 1
 done
 cp t.elf $O
 python3 - $O <<'P'

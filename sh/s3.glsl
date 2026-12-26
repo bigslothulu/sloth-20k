@@ -81,7 +81,7 @@ vec4 render(vec2 fc){
     vec3 a=mat(h.y,p,n,g,rf);
     float s=shad(p+n0*.02,lL,14.,26),o=occ(p,n0);
     vec3 W=toW(n);
-    bool fe=h.y<1.5||h.y>9.5&&h.y<10.5;
+    bool fe=h.y<1.5||h.y>9.5&&h.y<10.5||h.y==14.||h.y==2.||h.y==3.;
     if(fe)n=n0;skin(h.y,p,n,a,g);
     W=toW(n);
     float df=max(dot(n,lL),0.)*s,wr=max(dot(n,lL)*.5+.5,0.);
@@ -89,8 +89,8 @@ vec4 render(vec2 fc){
     vec3 am=mix(vec3(.4,.33,.16)*(.6+.4*smoothstep(3.5,0.,p.y)),vec3(.4,.52,.78),smoothstep(-.7,.8,W.y))+vec3(.5,.3,.17)*wr*wr;
     c=a*(SUN*1.25*df+am*o*mix(o,1.,.4));
     float le=leak(p,lL,n0);
-    if(h.y==3.)le=.35+.65*le;
-    if(fe||h.y==3.||h.y==11.)c+=SUN*le*(h.y==3.?vec3(1.,.28,.05)*.6:h.y==11.?a*.16:a*vec3(.6,.42,.28));
+    if(h.y==3.||h.y==14.)le=.35+.65*le;
+    if(fe||h.y==11.)c+=SUN*le*(h.y==11.?a*.16:a*vec3(.55,.4,.28));
     if(fe)c+=a*SUN*.5*pow(max(dot(ld,lL),0.),2.)*pow(max(1.-abs(dot(n0,ld)),0.),2.);
     vec3 rr=reflect(rd,W);
     float fr=pow(clamp(1.-dot(-ld,n),0.,1.),4.);

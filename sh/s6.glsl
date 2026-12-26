@@ -24,8 +24,8 @@ const int NP=13;
 vec3 TC=vec3(0.);bool TD=true;
 vec4 dt(int k,int i){return texelFetch(M,ivec2(k,i+1),0);}
 vec3 go(int i){return (dt(0,i)-dt(1,i)).xyz*2.5*BL-vec3(5.8,0.,0.)*BL;} /* how far it moves while the shutter is open */ /* the director's flight plan */
-/* What is left of a pelican after letting go: every point of it falls freely on its own (from rest at infinity, plus a little spin), and
-   we watch from far away. So: long along the fall, thin across it, and never quite seen to cross. Maps x back to the intact bird. */
+/* What is left of a sloth after letting go: every point of it falls freely on its own (from rest at infinity, plus a little spin), and
+   we watch from far away. So: long along the fall, thin across it, and never quite seen to cross. Maps x back to the intact sloth. */
 float WA,WB;
 vec3 warp(vec3 x,float t){
   WA=WB=1.;
@@ -47,7 +47,7 @@ bool seg(vec3 a,vec3 b){
     if(h>0.){
       float t=max(-g-sqrt(h),0.),q=min(-g+sqrt(h),e);mat3 m=mat3(X.xyz,Y,cross(X.xyz,Y));
       for(int j=0;j<240&&t<q;j++){
-        vec3 z=(warp(a+w*t,D.w)-D.xyz-(D.w>0.?vec3(0.):go(i)))*m/X.w+vec3(0.,1.,0.);vec2 d=bird(z);
+        vec3 z=(warp(a+w*t,D.w)-D.xyz-(D.w>0.?vec3(0.):go(i)))*m/X.w+vec3(0.,1.,0.);vec2 d=sloth(z);
         if(d.x<.0012*(bt+t)/X.w*max(WA,1.)*.6+.0008){e=t;bm=d.y;bp=z;bd=w*m;HX=a+w*t;HW=w;mb=m;wf=vec2(WA,WB);break;}
         t+=max(d.x*X.w/max(WA,WB)*.85,.004);
       }
@@ -107,13 +107,13 @@ vec4 render(vec2 fc){
     if(tr>0.&&tr<tp&&r>42.&&r<74.){float d=.25+.75*n2(vec2(r*1.3,1.));d*=smoothstep(42.,45.,r)*smoothstep(74.,70.,r)*(1.-.9*smoothstep(1.2,0.,abs(r-59.)));
       float sh=dot(q,l);sh=sh<0.&&length(q-l*sh)<rr?.08:1.;c=mix(c,vec3(1.,.82,.62)*sh*(.5+.8*n2(vec2(r*4.,3.))),d*.85);}
   }
-  /* who ordered this many pelicans */
+  /* who ordered this many sloths */
   vec3 l=normalize(vec3(.75,.55,.6)),BG=c;
   float th=dot(Q.xyz-ro,rd);
   if(bm>0.){
     vec3 n=bn(bp,.002+.0008*bt),n0=n;float g,rf;vec3 a=mat(bm,bp,n,g,rf);
     if(bt>14.)n=n0;
-    bool fe=bm<1.5||bm>9.5&&bm<10.5;if(fe)n=n0;skin(bm,bp,n,a,g);
+    bool fe=bm<1.5||bm>9.5&&bm<10.5||bm==14.||bm==2.||bm==3.;if(fe)n=n0;skin(bm,bp,n,a,g);
     float o=occ(bp,n0),s=bt<16.?shad(bp+n0*.03,l*mb,10.,20):1.;
     vec3 W=mb*n,rh=normalize(HX-Q.xyz);
     if(Q.w>0.)W=normalize(W*wf.x+rh*dot(W,rh)*(wf.y-wf.x));
@@ -121,7 +121,7 @@ vec4 render(vec2 fc){
     float fr=pow(clamp(1.-dot(-bd,n),0.,1.),3.);
     vec3 bh=-rh;
     float le=leak(bp,l*mb,n0);
-    c=a*(vec3(1.45,1.27,1.08)*max(dot(W,l),0.)*s+vec3(.11,.095,.2)*(.6+.4*W.y)*o*o+(fe?vec3(.35,.25,.17)*le:bm==3.?vec3(.75,.25,.06)*(.35+.65*le):vec3(0.))+vec3(2.4,1.,.35)*pow(max(dot(W,bh),0.),1.5)*Q2.z);
+    c=a*(vec3(1.45,1.27,1.08)*max(dot(W,l),0.)*s+vec3(.11,.095,.2)*(.6+.4*W.y)*o*o+(fe?vec3(.4,.28,.18)*le:vec3(0.))+vec3(2.4,1.,.35)*pow(max(dot(W,bh),0.),1.5)*Q2.z);
     c+=(vec3(.2,.7,1.4)*max(-W.z*.6+.5,0.)+vec3(1.3,.2,.9)*max(W.z*.5+.4,0.))*fr*o*(.3+.5*KK);
     vec3 e=space(rr)*2.2+vec3(1.,.8,.5)*(.25+.35*rr.y)+2.5*pow(max(dot(rr,l),0.),40.);
     if(bm==12.)c=a*(.35+e*1.3)+a*2.*pow(.5+.5*sin(rr.y*9.+rr.x*4.+2.),12.);else if(bm==6.||bm==7.)c=mix(c,e*(bm==6.?vec3(1.3,.85,.3):vec3(1.)),bm==6.?.75:.6)*(.4+.6*o);

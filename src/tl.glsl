@@ -1,6 +1,6 @@
 /* the director: writes all 24 uniforms of the frame, one per pixel */
 vec4 V[24];
-/* flight plan of pelican i at bar q: echelon past the planet, then a line that winds into a vortex and drains into the hole */
+/* flight plan of sloth i at bar q: echelon past the planet, then a line that winds into a vortex and drains into the hole */
 vec4 P(int i,float q,out vec3 u){
   float f=float(i),r=6.4*f-38.4,w=abs(r)/38.4,e=clamp((q-4.-w)/2.,0.,1.),k=max(q-2.7,0.),a=k*k*(1.5-w)+5.*e*e;
   u=vec3(0.,1.,0.);
@@ -39,7 +39,7 @@ void main(){
     k=s/2.-1.;
     if(s<2.){a=mix(1.05,.62,s/2.);C=vec3(9.*cos(a)-1.,1.1+.5*s,9.*sin(a)+1.);D=vec3(-.1,2.75,0.);f=1.95;}
     else{C=mix(vec3(-1.6,.45,8.2),vec3(1.8,2.6,8.8),smoothstep(0.,1.,k));D=mix(vec3(.3,2.1,0.),vec3(.4,2.9,0.),k);f=mix(1.7,2.05,k);o=.06*(1.-k);}
-    H=vec3(1.,.1,.6);l=.42;u=.8;V[22].w=1.05;x=.1;q=exp(-s*9.);G=vec3(1.,.4,.8);
+    H=vec3(1.,.1,.6);l=.42;u=.8;V[22].w=1.05;x=.1;q=exp(-s*9.);G=vec3(1.,.4,.8);h=1.;
   }else if(b<18.){
     i=3.;V[23].w=.17;v=t*10.;s=b-12.;k=fract(s);D=vec3(.15,2.75,0.);
     if(s<2.){C=mix(vec3(5.6,1.35,7.),vec3(2.,2.5,8.3),smoothstep(0.,2.,s));f=2.05;}
@@ -104,7 +104,7 @@ void main(){
   V[21].z=min(q,1.)*(b<17.8||b>=18.?.8:1.);
   V[22]=vec4(G,V[22].w==0.?1.:V[22].w);V[23].y=i;
   O=V[int(gl_FragCoord.x)];
-  if(gl_FragCoord.y>1.){ /* rows 1..13: where each pelican has been. texel 0 = now, 18 = heading, 19 = up, 20 = where it let go + time since */
+  if(gl_FragCoord.y>1.){ /* rows 1..13: where each sloth has been. texel 0 = now, 18 = heading, 19 = up, 20 = where it let go + time since */
     int I=int(gl_FragCoord.y)-1,k=int(gl_FragCoord.x);
     s=b-26.;a=k<18?float(k)*(.04+.0024*float(k)):0.;
     vec3 Z=vec3(290.,2.6,0.);

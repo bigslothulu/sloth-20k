@@ -14,6 +14,13 @@ src/ren.out
 src/ren.keys
 src/chk
 src/dirdump
+src/web/hashdump
+src/a.elf
+src/t.elf
+src/t.o
+src/p.elf
+src/r.elf
+sloth_20k
 src/cache/
 src/__pycache__/
 src/L[0-9]*/

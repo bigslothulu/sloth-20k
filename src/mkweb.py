@@ -7,6 +7,6 @@ b[0]=b[0].replace('#version 430\n','#version 300 es\nprecision highp float;preci
 import re
 m=re.search(r'float h1\(float (\w+)\)\{return ',b[0]); assert m
 b[0]=b[0].replace(m[0],m[0].replace('return ','if(%s==floor(%s)&&abs(%s)<512.)return texelFetch(Hh,ivec2(int(%s)+512,0),0).x;return '%((m[1],)*4)))
-open('web/pelican_web.js','w').write('const SH=%s,H1=%s,FONT=%s;\n'%(json.dumps(b),open('web/h1.json').read(),list(open('font.bin','rb').read()))+open('web/render.js').read())
+open('web/sloth_web.js','w').write('const SH=%s,H1=%s,FONT=%s;\n'%(json.dumps(b),open('web/h1.json').read(),list(open('font.bin','rb').read()))+open('web/render.js').read())
 import os; os.makedirs('/tmp/es',exist_ok=True)
 for i in range(10): open('/tmp/es/%d.frag'%i,'w').write(b[0]+b[i+1 if i<9 else 11]+(b[10] if i<7 else ''))

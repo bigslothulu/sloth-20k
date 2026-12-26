@@ -1,4 +1,4 @@
-// WebGL2 port of tiny.cpp's frame loop, running in a worker. Messages: init | still{f} | run{a,b}
+// WebGL2 port of tiny.c's frame loop, running in a worker. Messages: init | still{f} | run{a,b}
 let gl,cv,P=[],TG=[],tx=[],U=new Float32Array(96),W=1920,H=1080,ST=6;
 const post=(m,t)=>postMessage(m,t||[]);
 const bind=(u,t)=>{gl.activeTexture(gl.TEXTURE0+u);gl.bindTexture(gl.TEXTURE_2D,t)};
@@ -19,7 +19,7 @@ void main(){gl_Position=vec4(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.,0,1);}`
   for(let i=0;i<65536;i++){x^=x<<13;x^=x>>>17;x^=x<<5;nz[i*4+1]=x>>>11}
   for(let i=0;i<65536;i++)nz[i*4]=nz[((((i>>8)+17)&255)*256+((i+37)&255))*4+1];
   const ft=new Uint8Array(24*1024),text=(o,s)=>{for(const c of s){for(let i=0;i<40;i++)ft[o+(i%8)*1024+(i>>3)]=((FONT[(c.charCodeAt(0)-32)*5+(i>>3)]||0)>>(i%8)&1)?255:0;o+=6}};
-  text(8192,"*** PELICAN.EXE *** 0% TEXTURES 0% MODELS 100% PELICAN ... GREETINGS TO EVERY BIRD ON A BIKE ...");text(16384," .:-=+*#%@0173$&?XZ~");
+  text(8192,"*** SLOTH.EXE *** 0% TEXTURES 0% MODELS 100% SLOTH ... GREETINGS TO EVERY SLOTH ON A BIKE ...");text(16384," .:-=+*#%@0173$&?XZ~");
   gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);tx=[gl.createTexture(),gl.createTexture()];
   bind(0,tx[0]);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,256,256,0,gl.RGBA,gl.UNSIGNED_BYTE,nz);par(gl.LINEAR,gl.LINEAR);
   bind(2,tx[1]);gl.texImage2D(gl.TEXTURE_2D,0,gl.R8,1024,24,0,gl.RED,gl.UNSIGNED_BYTE,ft);par(gl.NEAREST,gl.NEAREST);
